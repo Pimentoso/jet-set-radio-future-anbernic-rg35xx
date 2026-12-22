@@ -5,7 +5,7 @@ import tempfile
 from zipfile import ZipFile
 
 with tempfile.TemporaryDirectory(prefix='Ports Test ') as tmp:
-    with ZipFile('build/jsrf-knulli-test.zip') as archive:
+    with ZipFile('build/jsrf-knulli.zip') as archive:
         assert archive.testzip() is None
         # A diagnostic binary must never be shipped, even when stripped.
         binary = archive.read('jetsetradiofuture/jsrf')

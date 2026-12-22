@@ -6,7 +6,7 @@ You need your own **standalone USA Xbox ISO**. The ZIP contains no disc data. Ot
 
 ## Install
 
-1. Extract `jsrf-knulli-test.zip` directly into `roms/ports/`. The launcher and the game folder should sit side by side.
+1. Extract `jsrf-knulli.zip` directly into `roms/ports/`. The launcher and the game folder should sit side by side.
 2. Copy exactly one `.iso` into `jetsetradiofuture/`, beside `jsrf`. Spaces in the filename are fine. Use a filesystem that supports files larger than 4 GiB. Allow about **10.5 GB free** before copying the retail ISO, or **2.6 GB additional space** if it is already on the card.
 3. Refresh the Ports list in KNULLI and launch **Jet Set Radio Future**. The first launch extracts about 2.5 GB before the game window opens. Keep the handheld powered on while it works.
 
@@ -73,7 +73,7 @@ port/build.sh >logs/build.log 2>&1
 port/package.sh >logs/package.log 2>&1
 ```
 
-The output is `build/jsrf-knulli-test.zip`. If you already have the Xbox XDK 4361 headers, put them in `build/sdk/XDK/xbox/include/` and skip `port/sdk.sh`. The helper verifies the archive checksum and extracts headers without running the installer. Keep SDK files and game data out of Git.
+The output is `build/jsrf-knulli.zip`. If you already have the Xbox XDK 4361 headers, put them in `build/sdk/XDK/xbox/include/` and skip `port/sdk.sh`. The helper verifies the archive checksum and extracts headers without running the installer. Keep SDK files and game data out of Git.
 
 The build uses LLVM 20 on Ubuntu 22.04 and applies the port changes to a disposable copy of the pinned sources. KNULLI's SDL2 drives the fullscreen OpenGL ES display. SDL3 handles controllers and audio. The [renderer](port/gpu_es.cpp) uses a dedicated graphics thread and caches translated shaders and linked programs. See the [shader compiler](port/compiler/shader.cpp) and [platform patches](port/patch.py) for implementation details.
 
@@ -105,4 +105,4 @@ The diagnostic scripts use `build/diagnostics/jsrf` in isolated containers with 
 
 The controller mapping helper is adapted from [kirklandsig's Halo port for KNULLI](https://github.com/kirklandsig/halo-ce-anbernic-rg35xx/tree/f0ff9e969a9397bab4c171b2c20e5cf7ab7f498f/port/knulli). Dependency notices are included in `jetsetradiofuture/NOTICES.txt`.
 
-The ZIP is for private testing. It contains compiled game code. Jet2Decomp is CC0, and the pinned Jet2 checkout has no top-level licence granting redistribution. Confirm redistribution permissions before publishing the binary.
+The ZIP contains compiled game code. Jet2Decomp is CC0, and the pinned Jet2 checkout has no top-level licence granting redistribution. Confirm redistribution permissions before publishing the binary.

@@ -28,7 +28,7 @@ from pathlib import Path
 root = Path('jetsetradiofuture')
 if b'jsrf.log' in (root / 'jsrf').read_bytes():
     raise SystemExit('Refusing to package a diagnostic executable')
-with ZipFile('../jsrf-knulli-test.zip','w',ZIP_DEFLATED) as z:
+with ZipFile('../jsrf-knulli.zip','w',ZIP_DEFLATED) as z:
     z.write('Jet Set Radio Future.sh')
     for f in ('jsrf','sdl_mapping.py','disc.py','default.ini','PLAYER.txt','NOTICES.txt'):
         z.write(root/f)
@@ -36,4 +36,4 @@ with ZipFile('../jsrf-knulli-test.zip','w',ZIP_DEFLATED) as z:
         if (root/'lib'/f).exists():
             z.write(root/'lib'/f)
 PY
-shasum -a 256 ../jsrf-knulli-test.zip
+shasum -a 256 ../jsrf-knulli.zip

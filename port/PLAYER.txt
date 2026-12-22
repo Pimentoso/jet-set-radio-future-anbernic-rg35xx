@@ -1,4 +1,4 @@
-Jet Set Radio Future for KNULLI on H700 - private test build
+Jet Set Radio Future for KNULLI on H700
 
 Extract into roms/ports. Put one standalone USA Xbox ISO inside
 jetsetradiofuture, beside jsrf. Use storage supporting files over 4 GiB.

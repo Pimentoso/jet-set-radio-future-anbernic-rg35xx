@@ -7,7 +7,7 @@ run=$(mktemp -d "$PWD/build/update.XXXXXX")
 echo "$run"
 mkdir -p "$run/jetsetradiofuture/save"
 echo keep >"$run/jetsetradiofuture/save/marker"
-unzip -qo build/jsrf-knulli-test.zip -d "$run"
+unzip -qo build/jsrf-knulli.zip -d "$run"
 docker run --rm --network none -v "$run:/test" -v "$PWD/build/game:/test/jetsetradiofuture/game:ro" \
     -v "$PWD/port/test_close.c:/test_close.c:ro" -w /test \
     -e SDL_AUDIO_DRIVER=dummy -e SDL_VIDEODRIVER=x11 -e LIBGL_ALWAYS_SOFTWARE=1 \

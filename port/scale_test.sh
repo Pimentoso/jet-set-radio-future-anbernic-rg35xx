@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 test -x build/diagnostics/jsrf || { echo "Run port/build.sh --diagnostics first" >&2; exit 1; }
 run=$(mktemp -d "$PWD/build/scale.XXXXXX")
 echo "$run"
-unzip -q build/jsrf-knulli-test.zip -d "$run"
+unzip -q build/jsrf-knulli.zip -d "$run"
 for scale in 75 50 75; do
     sed "s/^renderscale=.*/renderscale=$scale/" port/default.ini >"$run/jetsetradiofuture/jsrf.ini"
     echo "Garage, scale $scale"

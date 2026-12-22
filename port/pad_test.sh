@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 test -x build/diagnostics/jsrf || { echo "Run port/build.sh --diagnostics first" >&2; exit 1; }
 run=$(mktemp -d "$PWD/build/pad.XXXXXX")
 echo "$run"
-unzip -q build/jsrf-knulli-test.zip -d "$run"
+unzip -q build/jsrf-knulli.zip -d "$run"
 docker run --rm --network none -e JSRF_INPUTLOG=0 \
     -v "$PWD/build/diagnostics/jsrf:/test/jetsetradiofuture/jsrf:ro" -v "$run:/test" -v "$PWD/build/game:/test/jetsetradiofuture/game:ro" \
     -v "$PWD/port:/srcport:ro" -w /test -e SDL_AUDIO_DRIVER=dummy -e SDL_VIDEODRIVER=x11 \
