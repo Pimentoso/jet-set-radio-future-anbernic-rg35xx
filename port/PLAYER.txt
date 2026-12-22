@@ -1,0 +1,17 @@
+Jet Set Radio Future for KNULLI on H700 - private test build
+
+Extract into roms/ports. Put one standalone USA Xbox ISO inside
+jetsetradiofuture, beside jsrf. Use storage supporting files over 4 GiB.
+Allow 2.6 GB additional free space. First launch extracts the game locally.
+Keep the ISO until startup succeeds. Later runs use game/ directly.
+If extraction is interrupted, remove only leftover game.partial-* folders.
+Hotkey + Start exits. Keep save/ and jsrf.ini when updating.
+The default internal resolution is 640x480, matching the display.
+Edit renderscale in jsrf.ini to try 50 (320x240) or 75 (480x360).
+The H700 can dip below 30 FPS, especially when building the shader cache.
+The default stereo mix skips Xbox DSP effects to reduce CPU usage.
+Based on https://github.com/2Jet2Set/Jet2 and Jet2Decomp.
+Xbox A is the bottom button, B the right, X the left and Y the top.
+The controller mapping helper is adapted from kirklandsig's Halo port
+(CC0, https://github.com/kirklandsig/halo-ce-anbernic-rg35xx).
+If needed, create an empty no_face_swap file beside jsrf to reverse A/B and X/Y.
